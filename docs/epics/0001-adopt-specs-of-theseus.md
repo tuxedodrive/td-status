@@ -43,16 +43,16 @@ Every marked subsystem is covered by a Characterize story, every eval has a pass
   - Answer: _..._
 - [ ] **Record Tools** — No property-testing or mutation-testing tool exists for this repo. Proposal: none until a story changes code here; the eval tests are characterization tests over config and committed output. The developer decides.
   - Answer: _..._
-- [ ] **Product P1** — How old may the newest published result be before the page must say it may be out of date? Today the page never says so. Recommended: one hour (four missed 15-minute runs).
-  - Answer: _..._
-- [ ] **Product P2** — Should one failed run (a probe plus two quick retries) mark a check down, or should it take several runs in a row? Today one run does; the README says five. Recommended: keep one run and correct the README.
-  - Answer: _..._
-- [ ] **Product P3** — Must the Support link be visible without scrolling on a phone? Today it is off screen at 390 px. Recommended: yes, as a new story with its own eval.
-  - Answer: _..._
-- [ ] **Product P4** — May the public data name the URLs we probe? Today summary.json, history files and issue bodies publish all ten, including the two first-party /health URLs; the run 006 contract forbade it. Recommended: yes, they are unauthenticated public endpoints.
-  - Answer: _..._
-- [ ] **Product P5** — Must each card say its state in words, not only by border colour? Today only the incident list uses words ("is down"). Recommended: yes, as a new story with its own eval.
-  - Answer: _..._
+- [x] **Product P1** — How old may the newest published result be before the page must say it may be out of date? Today the page never says so. Recommended: one hour (four missed 15-minute runs).
+  - Answer (JPB, 2026-11-30): "1hr is fine". New story: [The page should warn when its results may be out of date](0002-status-page-honesty/0010-warn-when-results-may-be-out-of-date.md), eval `PAGE-E2E-005`.
+- [x] **Product P2** — Should one failed run (a probe plus two quick retries) mark a check down, or should it take several runs in a row? Today one run does; the README says five. Recommended: keep one run and correct the README.
+  - Answer (JPB, 2026-11-30): "keep one and update readme". `CHECKS-CON-003` stands; the README now says one failed run marks a check down, and the unread `threshold: 5` is removed from `.upptimerc.yml` with a comment saying why.
+- [x] **Product P3** — Must the Support link be visible without scrolling on a phone? Today it is off screen at 390 px. Recommended: yes, as a new story with its own eval.
+  - Answer (JPB, 2026-11-30): "yes". New story: [Support should be on the first phone screen](0002-status-page-honesty/0020-support-on-the-first-phone-screen.md), eval `PAGE-E2E-006`.
+- [x] **Product P4** — May the public data name the URLs we probe? Today summary.json, history files and issue bodies publish all ten, including the two first-party /health URLs; the run 006 contract forbade it. Recommended: yes, they are unauthenticated public endpoints.
+  - Answer (JPB, 2026-11-30): "allow. reconcile contract". Recorded in `docs/decisions/probe-urls-public.yml` (approved_by JPB 2026-11-30), which supersedes the run 006 contract's two clauses and run 007's `status.service.I4`.
+- [x] **Product P5** — Must each card say its state in words, not only by border colour? Today only the incident list uses words ("is down"). Recommended: yes, as a new story with its own eval.
+  - Answer (JPB, 2026-11-30): "yes". New story: [Each card should say its state in words](0002-status-page-honesty/0030-state-in-words-on-each-card.md), eval `PAGE-INV-002`.
 
 ## Resulting Stories
 - [ ] [Characterize the checks](0001-adopt-specs-of-theseus/0010-characterize-the-checks.md)

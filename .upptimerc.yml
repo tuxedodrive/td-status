@@ -230,8 +230,10 @@ statusPageTemplate: "Markdown"
 history:
   lines: 90
 
-# Number of failed checks before marking service as down
-threshold: 5
+# There is no failure threshold. uptime-monitor (v1.41.0 and v1.41.3) never read the
+# `threshold: 5` that used to sit here: one failed run (a probe plus two quick retries)
+# marks a check down. JPB kept that behavior on 2026-11-30 ("keep one and update readme").
+# See docs/evals/checks.md CHECKS-CON-003.
 
 # Additional features
 averageResponse: true

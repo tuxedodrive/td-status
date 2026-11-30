@@ -91,6 +91,7 @@ Tools for each Development step (Python 3 standard library and Chrome only; noth
 - Tests, quick (no browser): `cd tests && python3 -m unittest`
 - Full eval suite: `git fetch origin gh-pages && cd tests && TD_STATUS_REQUIRE_BROWSER=1 python3 -m unittest -v` (finds Chrome at the macOS path, `google-chrome` or `chromium`, or `TD_STATUS_CHROME`; renders on 127.0.0.1 only)
 - Controls and checks: `python3 scripts/validate-upptime-config.py` and `bash scripts/check-eval-links.sh .`
+- Expected red: `tests/test_page_stories.py` holds the failing tests for epic 0002's new evals (`PAGE-E2E-005`, `PAGE-E2E-006`, `PAGE-INV-002`) until those stories are built; every other test must pass.
 - Property testing: none yet (open question in the adoption epic)
 - Mutation testing: none yet (open question in the adoption epic)
 

@@ -1,0 +1,29 @@
+# Decision record, in the run 007 covenant decisions.yml form.
+# It reconciles the frozen run 006 and run 007 contracts with JPB's ruling. Those
+# files sit on docs/regenerative-kata-20261022 as SHA-256-manifested run inputs and
+# are left byte-identical so the run records stay true; a later contract carries the
+# replacement text below.
+- id: probe-urls-public
+  date: "2026-11-30"
+  decision: Probe URLs may appear in public output (status.json or summary data, history records, the page and status issues). Response bodies, private headers, filesystem paths, stack traces and credentials still must not.
+  ruling: "allow"
+  driver: The incumbent publishes all ten probe URLs (history/summary.json, history/*.yml, issue bodies), and every one is an unauthenticated public endpoint; the run 006 contract forbade it without a recorded reason. Question P4 of the Specs of Theseus adoption epic asked JPB.
+  alternatives:
+    - option: Keep probe URLs private
+      rejected: JPB ruled "allow" on 2026-11-30.
+  evidence: docs/evals/data.md DATA-CON-002 (summary entries carry `url`), DATA-INV-002 (records carry `url`, never bodies or headers).
+  invariant: status.service.I4
+  approved_by: JPB 2026-11-30
+  supersedes:
+    - file: docs/regenerative-kata/runs/run-006/builder-input/CONTRACT.md (docs/regenerative-kata-20261022, line 7)
+      was: "Public output must not expose probe URLs, response bodies, private headers, filesystem paths, stack traces or credentials."
+      now: "Public output may include probe URLs; it must not expose response bodies, private headers, filesystem paths, stack traces or credentials."
+    - file: docs/regenerative-kata/runs/run-006/builder-input/CONTRACT.md (docs/regenerative-kata-20261022, line 23)
+      was: "No URL/body from probe."
+      now: "No response body from probe; probe URLs may be included."
+    - file: docs/regenerative-kata/runs/run-007/builder-input/contracts/status/service.intent.md (docs/regenerative-kata-20261022, status.service.I4)
+      was: "public output never exposes probe URLs, response bodies, private headers, filesystem paths, stack traces or credentials"
+      now: "public output may include probe URLs and never exposes response bodies, private headers, filesystem paths, stack traces or credentials"
+  not_covered:
+    - status.service.I42 (notification POST payloads "contain no URLs") is about payloads to a private sink, not public data, so the ruling does not reach it. It is unchanged.
+  source: ["JPB answer to question P4, relayed 2026-11-30: \"allow. reconcile contract\"", "docs/epics/0001-adopt-specs-of-theseus.md, Open Questions, Product P4"]

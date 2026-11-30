@@ -136,6 +136,13 @@ def engine_versions() -> set[str]:
     return found
 
 
+def newest_result_ms() -> int:
+    """When the newest committed check result was written, in epoch milliseconds."""
+    from datetime import datetime
+    stamps = [r["lastUpdated"] for r in history_records().values()]
+    return int(max(datetime.fromisoformat(s.replace("Z", "+00:00")) for s in stamps).timestamp() * 1000)
+
+
 def summary() -> list[dict]:
     return json.loads((ROOT / "history" / "summary.json").read_text(encoding="utf-8"))
 
@@ -196,15 +203,17 @@ def chrome() -> str | None:
     return None
 
 
-def render_page(open_status_issues: list[dict], down_slugs: set[str] = frozenset(), width: int = 820, height: int = 1180) -> dict:
+def render_page(open_status_issues: list[dict], down_slugs: set[str] = frozenset(), width: int = 820, height: int = 1180,
+                clock_ms: int | None = None) -> dict:
     """Render the published page against committed data, on 127.0.0.1 only.
 
     down_slugs marks those checks down in a synthetic copy of summary.json;
-    open_status_issues is what the page's GitHub issues query returns.
+    open_status_issues is what the page's GitHub issues query returns;
+    clock_ms, when given, is what the page's Date.now() reads at load.
     """
     from page_harness import render  # local import: only browser tests need it
     model = summary()
     for entry in model:
         if entry["slug"] in down_slugs:
             entry["status"] = "down"
-    return render(chrome(), published_bytes, model, open_status_issues, width, height)
+    return render(chrome(), published_bytes, model, open_status_issues, width, height, clock_ms)

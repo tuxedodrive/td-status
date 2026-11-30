@@ -31,7 +31,7 @@ Authenticated synthetic checks for payment, email, SMS, weather, pollen, and sec
 
 # 🌌🌌🌌🌌 How does it work?
 
-Powered by [Upptime](https://upptime.js.org), this runs automated checks every 15 minutes via GitHub Actions. With the current threshold of 5 failed checks, the expected time to mark a check down is up to about 75 minutes. When a service goes down:
+Powered by [Upptime](https://upptime.js.org), this runs automated checks every 15 minutes via GitHub Actions. One failed run marks a check down: if a probe and its two quick retries all miss the expected status codes, the check is marked down in that run. There is no wait for several failures in a row. When a service goes down:
 
 1. A GitHub issue is created
 2. The team is notified via email

@@ -39,6 +39,7 @@ user-agent: Upptime (https://upptime.js.org)
 # Services to monitor
 # First-party health checks + external provider reachability checks.
 # Provider reachability checks validate endpoint availability, not TuxedoDrive credentials or end-to-end business workflows.
+# @subsystem Monitor (uptime-monitor "update" in upptime-checks.yml and uptime.yml: probes, history/, status issues)
 sites:
   # ============================================================================
   # 🏈 INTERNAL SERVICES - Our Car Wash Platform
@@ -160,6 +161,7 @@ sites:
     method: GET
 
 # Status website configuration
+# @subsystem Status site (uptime-monitor "site" in site.yml, published to gh-pages)
 status-website:
   cname: status.tuxedodrive.dev
   logoUrl: https://raw.githubusercontent.com/tuxedodrive/td-status/main/TuxedoDrive-logo.png
@@ -207,6 +209,7 @@ notifications:
     subject: "⚠️ TuxedoDrive Status Alert: $SITE_NAME"
 
 # Monitoring schedules (cron format)
+# @subsystem Publisher (uptime-monitor "readme", "response-time" and "graphs": summary.json, api/, graphs/)
 workflowSchedule:
   responseTime: "0 23 * * *"    # Daily @ 11 PM UTC
   graphs: "0 0 * * *"           # Daily @ midnight UTC

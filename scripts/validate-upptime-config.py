@@ -91,6 +91,7 @@ def compare_slugs(label: str, expected: set[str], actual: set[str]) -> None:
 FAILED = False
 
 
+# @subsystem Drift check
 def main() -> int:
     config_text = read(CONFIG)
     workflow_text = read(CHECKS_WORKFLOW)
@@ -101,11 +102,13 @@ def main() -> int:
     if total != len(names):
         fail(f".upptimerc.yml Total services is {total}, but sites contains {len(names)} entries")
 
+    # @spec CHECKS-MON-001
     config_cron = checks_cron_from_config(config_text)
     workflow_cron = checks_cron_from_workflow(workflow_text)
     if config_cron != workflow_cron:
         fail(f"workflowSchedule.checks is {config_cron!r}, but upptime-checks.yml uses {workflow_cron!r}")
 
+    # @spec DATA-INV-001
     compare_slugs("history", expected_slugs, history_slugs())
     compare_slugs("api", expected_slugs, dir_slugs(ROOT / "api"))
     compare_slugs("graphs", expected_slugs, dir_slugs(ROOT / "graphs"))

@@ -80,6 +80,20 @@ Upptime bot commits frequently. When rebasing, keep your URL/status fixes but ta
 
 ---
 
+## Specs of Theseus
+
+This repo is being adopted into [Specs of Theseus](https://dwf.bigpencil.net/specs_of_theseus/). Evals, the durable spec, live in `docs/evals/` (one file per product area); the adoption epic and its Characterize stories live in `docs/epics/`. Eval tests live in `tests/` and carry `# @spec <ID>`; subsystems are marked `@subsystem` in `.upptimerc.yml` and `scripts/validate-upptime-config.py`. Until adoption is complete, `scripts/validate-upptime-config.py` stands in for the missing evals and must keep passing.
+
+Eval tests read the system only through `tests/upptime_adapter.py` and `tests/page_harness.py`. A regrown status service supplies its own adapter; the evals and tests stay.
+
+Tools for each Development step (Python 3 standard library and Chrome only; nothing to install):
+
+- Tests, quick (no browser): `cd tests && python3 -m unittest`
+- Full eval suite: `git fetch origin gh-pages && cd tests && TD_STATUS_REQUIRE_BROWSER=1 python3 -m unittest -v` (finds Chrome at the macOS path, `google-chrome` or `chromium`, or `TD_STATUS_CHROME`; renders on 127.0.0.1 only)
+- Controls and checks: `python3 scripts/validate-upptime-config.py` and `bash scripts/check-eval-links.sh .`
+- Property testing: none yet (open question in the adoption epic)
+- Mutation testing: none yet (open question in the adoption epic)
+
 ## Search & Retrieval
 
 For doc lookups across td-* repos, **prefer `qmd query` over grep.** qmd indexes all six tuxedodrive repos (~939 markdown files) with BM25 + vector embeddings + LLM rerank, returning cross-repo semantic matches that grep misses.

@@ -43,9 +43,10 @@ class Checks(unittest.TestCase):
     def test_records_down_in_the_same_run_after_two_failed_retries(self):
         """records a check down in the run whose probe and two retries fail (CHECKS-CON-003)"""
         # The engine is upptime/uptime-monitor; this behavior is its update.ts at the
-        # pinned versions (retry at lines 496-511 of v1.41.0, no threshold key read).
+        # pinned version (retries after 2 s and 10 s at lines 632-667 of v1.46.5 src/update.ts;
+        # no threshold key read).
         # A version bump must re-characterize, so the pin is part of the eval.
-        self.assertEqual(system.engine_versions(), {"v1.41.0", "v1.41.3"})
+        self.assertEqual(system.engine_versions(), {"v1.46.5"})
         # Not executed here: running the engine needs GitHub credentials. The pin is
         # what this test can hold; issue durations cannot show the absence of a
         # threshold, so they are not used as evidence.

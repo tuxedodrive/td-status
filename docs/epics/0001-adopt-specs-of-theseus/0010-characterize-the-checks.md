@@ -33,5 +33,5 @@ Feature: Checks
 - `CHECKS-MON-001`
 
 ## Issues
-- [ ] **Write Evals** — `CHECKS-CON-003` cannot be run here: the engine needs GitHub credentials and commits to main. Its test holds the engine version pins, and the eval text comes from reading `src/update.ts` at v1.41.0 (lines 496–511) and v1.41.3. Accept this as the proof, or ask for a harness?
+- [ ] **Write Evals** — `CHECKS-CON-003` cannot be run here: the engine needs GitHub credentials and commits to main. Its test holds the engine version pins, and the eval text comes from reading `src/update.ts` at v1.41.0 (lines 496–511) and v1.41.3, re-read at v1.46.5 (lines 632–667) after the 2026-11-30 engine bump: same rule, retries now wait 2 s and 10 s. Accept this as the proof, or ask for a harness?
   - Answer: _..._

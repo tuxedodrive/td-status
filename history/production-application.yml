@@ -1,7 +1,7 @@
 url: https://tuxedodrive.com/health
-status: down
-code: 502
-responseTime: 311
-lastUpdated: 2026-12-10T08:31:51.794Z
+status: up
+code: 200
+responseTime: 306
+lastUpdated: 2026-12-10T08:50:16.798Z
 startTime: 2026-01-14T17:52:50.236Z
 generator: Upptime <https://github.com/upptime/upptime>

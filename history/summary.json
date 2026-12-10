@@ -4,16 +4,16 @@
     "url": "https://tuxedodrive.com/health",
     "icon": "https://tuxedodrive.com/favicon.ico",
     "slug": "production-application",
-    "status": "down",
+    "status": "up",
     "uptime": "99.62%",
-    "uptimeDay": "99.97%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
+    "uptimeDay": "98.72%",
+    "uptimeWeek": "99.82%",
+    "uptimeMonth": "99.96%",
     "uptimeYear": "99.62%",
     "time": 312,
-    "timeDay": 352,
-    "timeWeek": 258,
-    "timeMonth": 259,
+    "timeDay": 336,
+    "timeWeek": 263,
+    "timeMonth": 263,
     "timeYear": 312,
     "dailyMinutesDown": {
       "2026-02-17": 77,
@@ -22,7 +22,7 @@
       "2026-03-03": 1185,
       "2026-03-02": 213,
       "2026-04-08": 39,
-      "2026-12-10": 0
+      "2026-12-10": 18
     }
   },
   {
@@ -30,17 +30,17 @@
     "url": "https://api.tuxedodrive.com/health",
     "icon": "https://icons.duckduckgo.com/ip3/api.tuxedodrive.com.ico",
     "slug": "edge-api",
-    "status": "down",
+    "status": "up",
     "uptime": "99.62%",
-    "uptimeDay": "99.99%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
+    "uptimeDay": "98.73%",
+    "uptimeWeek": "99.82%",
+    "uptimeMonth": "99.96%",
     "uptimeYear": "99.62%",
-    "time": 308,
-    "timeDay": 234,
-    "timeWeek": 290,
-    "timeMonth": 298,
-    "timeYear": 308,
+    "time": 309,
+    "timeDay": 286,
+    "timeWeek": 301,
+    "timeMonth": 305,
+    "timeYear": 309,
     "dailyMinutesDown": {
       "2026-02-17": 77,
       "2026-02-16": 211,
@@ -48,7 +48,7 @@
       "2026-03-03": 1185,
       "2026-03-02": 213,
       "2026-04-08": 39,
-      "2026-12-10": 0
+      "2026-12-10": 18
     }
   },
   {

@@ -1,7 +1,7 @@
 url: https://api.stripe.com/v1/charges
 status: up
 code: 401
-responseTime: 141
-lastUpdated: 2026-12-15T23:02:59.788Z
+responseTime: 110
+lastUpdated: 2026-12-16T23:02:06.424Z
 startTime: 2026-02-17T03:14:20.154Z
 generator: Upptime <https://github.com/upptime/upptime>
